@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Friends</h2>
+
+<body>
+    {% for friend in friends %}
+        <p>{{friend}}</p>
+        <a href="/message/{{name}}">Send message</a>
+    {% endfor %}
+</body>
+{% endblock %}

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% for friend in requests %}
+        <p>{{ friend.sender_user.username }}</p>
+        <form action="/friend_request_confirm" method="POST">
+            <input type="submit" name="result" value="yes">
+            <input type="hidden" name="id" value="{{ friend.sender_user.id }}">
+        </form>
+    {% endfor %}
+</body>
+</html>
